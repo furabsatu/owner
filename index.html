@@ -92,20 +92,22 @@
 
         .nav-link:hover { background: var(--soft-pink); color: #ff4d94; padding-left: 25px; }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION (RESPONSIVE) --- */
         .hero {
             padding: 160px 10% 80px;
             display: flex; align-items: center; justify-content: center;
             gap: 60px; min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .hero-text { flex: 1; }
 
         .hero-text h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 5vw, 3.5rem); /* Ukuran teks dinamis */
             margin: 20px 0;
-            line-height: 1.1;
+            line-height: 1.2;
             background: var(--gradient-primary);
             background-clip: text;
             -webkit-background-clip: text;
@@ -123,7 +125,6 @@
             color: #ff6a88;
         }
 
-        /* SINEMATIK HERO IMAGE */
         .hero-img-container {
             flex: 1;
             display: flex;
@@ -132,12 +133,12 @@
 
         .hero-img {
             position: relative;
-            width: 380px; 
-            height: 380px;
+            width: clamp(250px, 30vw, 380px); /* Ukuran gambar dinamis */
+            height: clamp(250px, 30vw, 380px);
             border-radius: 50%;
             background: var(--white);
             padding: 15px;
-            box-shadow: 0 20px 50px rgba(74, 35, 44, 0.15), 0 0 30px rgba(255, 77, 148, 0.1);
+            box-shadow: 0 20px 50px rgba(74, 35, 44, 0.15);
             animation: floatingProfile 6s ease-in-out infinite;
             transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 8px solid rgba(255, 255, 255, 0.8);
@@ -153,10 +154,7 @@
 
         .hero-img:hover {
             transform: scale(1.05) rotate(2deg);
-            box-shadow: 0 30px 70px rgba(255, 77, 148, 0.25);
         }
-
-        .hero-img:hover img { transform: scale(1.1); }
 
         @keyframes floatingProfile {
             0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -207,10 +205,25 @@
 
         .contact-btn:hover { transform: scale(1.05); background: var(--gradient-primary); color: white; }
 
+        /* --- MOBILE RESPONSIVE QUERIES --- */
         @media (max-width: 968px) {
-            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
-            .hero-img { width: 280px; height: 280px; }
+            nav { width: 95%; top: 10px; }
+            .hero { 
+                flex-direction: column-reverse; 
+                text-align: center; 
+                padding: 120px 5% 60px;
+                gap: 40px;
+            }
             .hero-text h1 { font-size: 2.5rem; }
+            .hero-img { width: 260px; height: 260px; }
+            .contact-btn { width: 100%; max-width: 300px; margin: 10px auto; }
+            .skills-container { padding: 40px 5%; }
+            .contact-section { margin: 40px 5%; padding: 60px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 2rem; }
+            .hero-img { width: 220px; height: 220px; }
         }
     </style>
 </head>
@@ -237,7 +250,6 @@
         <h1>Bridging Agribusiness with Modern Web Solutions.</h1>
         <p>Mahasiswi <b>Agribisnis Peternakan</b> yang sedang jatuh cinta dengan dunia coding. Di sela praktikum Pemrograman Web, aku mengelola marketplace kebanggaanku, <b>PRINCESSHOP</b>. Memadukan struktur data dengan sentuhan visual yang cantik adalah keahlianku. <em>Feel free to explore my store! 💕</em></p>
         <br>
-        <!-- EDIT: Menambahkan ID btn-hero-shop di sini -->
         <a href="javascript:void(0)" id="btn-hero-shop" class="contact-btn" style="background: var(--gradient-primary); color: white;">Mampir ke Toko Yuk! 🌸</a>
     </div>
 
@@ -273,7 +285,6 @@
 </section>
 
 <script>
-    // --- 1. KONFIGURASI DATA ---
     const socialConfig = {
         instagram: "putriwulan_", 
         whatsapp: "628123456789", 
@@ -282,7 +293,6 @@
         pesanWA: "Halo Putri! sepertinya aku tertarik dengan tokomu. ✨"
     };
 
-    // --- 2. LOGIKA NAVIGASI (SIDEBAR) ---
     const menuToggle = document.getElementById('mobile-menu');
     const navOverlay = document.getElementById('nav-overlay');
 
@@ -296,30 +306,23 @@
         });
     });
 
-    // --- 3. LOGIKA TOMBOL HUBUNGI & MARKETPLACE ---
-
-    // EDIT: Tombol Marketplace di Navbar
     document.getElementById('link-marketplace').addEventListener('click', () => {
         window.open(socialConfig.marketplace, '_blank');
     });
 
-    // EDIT: Tombol Utama di Hero Section
     document.getElementById('btn-hero-shop').addEventListener('click', () => {
         window.open(socialConfig.marketplace, '_blank');
     });
 
-    // Tombol Instagram
     document.getElementById('btn-ig').addEventListener('click', () => {
         window.open(`https://www.instagram.com/${socialConfig.instagram}`, '_blank');
     });
 
-    // Tombol WhatsApp
     document.getElementById('btn-wa').addEventListener('click', () => {
         const urlWA = `https://wa.me/${socialConfig.whatsapp}?text=${encodeURIComponent(socialConfig.pesanWA)}`;
         window.open(urlWA, '_blank');
     });
 
-    // Tombol Email
     document.getElementById('btn-mail').addEventListener('click', () => {
         window.location.href = `mailto:${socialConfig.email}?subject=Tanya PRINCESSHOP`;
     });
